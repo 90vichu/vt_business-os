@@ -1,0 +1,9 @@
+'use client';
+import { useActionState, useState } from 'react';
+import { Spinner } from '@/components/ui';
+import { sendReset, signIn } from './actions';
+export function LoginForm({ next }: { next: string }) {
+  const [reset, setReset] = useState(false), [a, go, busy] = useActionState(signIn, null), [r, send, sending] = useActionState(sendReset, null), [email, setEmail] = useState('');
+  if (reset) return <form action={send} className="mt-7">{r?.sent ? <p role="status" className="rounded-xl bg-good-wash px-3 py-2.5">If that address has an account, a link to set a new password is on its way.</p> : <><label className="font-medium" htmlFor="re">Email</label><input id="re" name="email" type="email" required autoComplete="email" className="field mt-1.5" value={email} onChange={(e) => setEmail(e.target.value)} /><button className="btn btn-main mt-5 h-12 w-full" disabled={sending}>{sending && <Spinner />}Email me a reset link</button></>}<button type="button" className="btn btn-text mt-2 w-full" onClick={() => setReset(false)}>Back to sign in</button></form>;
+  return <form action={go} className="mt-7"><input type="hidden" name="next" value={next} /><label className="font-medium" htmlFor="em">Email</label><input id="em" name="email" type="email" required autoFocus autoComplete="username" className="field mt-1.5" value={email} onChange={(e) => setEmail(e.target.value)} /><label className="mt-4 block font-medium" htmlFor="pw">Password</label><input id="pw" name="password" type="password" required autoComplete="current-password" className="field mt-1.5" />{a?.error && <p role="alert" className="mt-3 text-bad">{a.error}</p>}<button className="btn btn-main mt-5 h-12 w-full" disabled={busy}>{busy && <Spinner />}Sign in</button><button type="button" className="btn btn-text mt-2 w-full" onClick={() => setReset(true)}>Forgot your password?</button></form>;
+}

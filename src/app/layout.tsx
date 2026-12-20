@@ -1,0 +1,6 @@
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
+export const metadata: Metadata = { title: { default: 'VRENCES Business OS', template: '%s | VRENCES Business OS' }, description: 'Internal business management for VRENCES Technologies', applicationName: 'VRENCES Business OS', manifest: '/manifest.webmanifest', robots: { index: false, follow: false }, icons: { icon: '/icons/icon.svg', apple: '/icons/apple-touch-icon.png' }, appleWebApp: { capable: true, title: 'Business OS', statusBarStyle: 'default' }, formatDetection: { telephone: false } };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f4f6fb' }, { media: '(prefers-color-scheme: dark)', color: '#0b0f20' }] };
+const theme = `try{var t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}`;
+export default function Root({ children }: { children: React.ReactNode }) { return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: theme }} /></head><body>{children}</body></html>; }

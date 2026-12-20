@@ -1,0 +1,4 @@
+'use client';
+import { useState } from 'react';
+import { api } from '@/lib/format';
+export function NewPassword() { const [v, set] = useState(''), [err, setErr] = useState(''); return <form className="mt-5" onSubmit={async (e) => { e.preventDefault(); try { await api('/api/account/password', 'POST', { password: v }); location.href = '/'; } catch (x: any) { setErr(x.message); } }}><label className="font-medium" htmlFor="np">New password</label><input id="np" type="password" autoComplete="new-password" minLength={12} required className="field mt-1.5" value={v} onChange={(e) => set(e.target.value)} /><p className="mt-1 text-[13.5px] text-faint">At least 12 characters</p>{err && <p role="alert" className="mt-2 text-bad">{err}</p>}<button className="btn btn-main mt-5 h-12 w-full">Save password</button></form>; }
